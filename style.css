@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7f8;
+    color: #222;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #1b5e20;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #1b4332;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #2d6a4f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop') center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.earth {
+    font-size: 100px;
+    margin-bottom: 20px;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 38px;
+    border-radius: 12px;
+    background: #ffb703;
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 20px;
+}
+
+.sobre {
+    background: white;
+}
+
+.sobre h2,
+.acoes h2,
+.contador h2,
+.contato h2 {
+    font-size: 44px;
+    color: #1b4332;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sobre p,
+.contato p {
+    max-width: 850px;
+    margin: auto;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #555;
+}
+
+.acoes {
+    background: #edf6f1;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+}
+
+.card span {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.contador {
+    background: linear-gradient(to right, #1b4332, #2d6a4f);
+    color: white;
+    text-align: center;
+}
+
+.numero {
+    font-size: 85px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.contato {
+    background: white;
+    text-align: center;
+}
+
+footer {
+    background: #081c15;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+footer p {
+    margin: 10px 0;
+}
+
+#topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: #2d6a4f;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .sobre h2,
+    .acoes h2,
+    .contador h2,
+    .contato h2 {
+        font-size: 34px;
+    }
+
+    .numero {
+        font-size: 60px;
+    }
+}
